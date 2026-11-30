@@ -16,8 +16,6 @@ packages:
       - blender
       - burp-suite
       - chromium
-      - cursor
-      - cyberduck
       - dbeaver-community
       - discord
       - duongductrong/snapzy/snapzy
