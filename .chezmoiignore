@@ -4,3 +4,7 @@ home.nix
 result
 user.nix
 .local/share/todo/**
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/rift
+{{ end }}

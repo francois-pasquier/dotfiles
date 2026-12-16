@@ -1,10 +1,13 @@
 packages:
   darwin:
     taps:
+      - name: acsandmann/tap
+        url: https://github.com/acsandmann/homebrew-tap
       - name: duongductrong/snapzy
         url: https://github.com/duongductrong/Snapzy
 
     brews:
+      - acsandmann/tap/rift
       - mise
       - watchman
 
@@ -46,7 +49,6 @@ packages:
       - motrix
       - mounty
       - netnewswire
-      - nikitabobko/tap/aerospace
       - notion
       - numi
       - orbstack
