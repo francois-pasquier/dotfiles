@@ -48,6 +48,7 @@ app_rules = [
 "Alt + Shift + Minus" = { resize_window_shrink = "smart" }
 "Alt + Shift + Equal" = { resize_window_grow = "smart" }
 "Alt + Shift + Space" = "toggle_window_floating"
+"Alt + F" = "toggle_fullscreen"
 
 "Alt + 1" = { switch_to_workspace = 0 }
 "Alt + 2" = { switch_to_workspace = 1 }
