@@ -66,7 +66,6 @@
     pkgs.mise
     pkgs.capitaine-cursors
     pkgs.la-capitaine-icon-theme
-    pkgs.scrcpy
     pkgs.whitesur-cursors
     pkgs.whitesur-icon-theme
     pkgs.whitesur-kde

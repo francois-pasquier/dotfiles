@@ -11,10 +11,10 @@
   # is only used for packages that release too often for a week-old pin to be
   # useful (see `freshPackages` below). `nix flake update` bumps it to HEAD.
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/65802dd547ff78e17322f8dad55f661999e11045";
+    nixpkgs.url = "github:NixOS/nixpkgs/910fa07e7041f9d99b49f64dfee3e304d0a51b32";
     nixpkgs-fresh.url = "github:NixOS/nixpkgs?ref=nixpkgs-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/a1293da7dd8e497e08d26173f97e2976b36a31ea";
+      url = "github:nix-community/home-manager/e07373d2912055ee814b53067971ab098ac153d6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

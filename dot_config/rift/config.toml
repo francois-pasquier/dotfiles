@@ -16,6 +16,8 @@ split_by_aspect_ratio = false
 [settings.ui.menu_bar]
 enabled = true
 display_style = "text"
+active_label = "name"
+show_fullscreen_indicator = false
 
 [virtual_workspaces]
 mode = "global"

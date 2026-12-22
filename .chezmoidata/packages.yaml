@@ -3,6 +3,8 @@ packages:
     taps:
       - name: acsandmann/tap
         url: https://github.com/acsandmann/homebrew-tap
+      - name: coprimal/tap
+        url: https://github.com/Coprimal/homebrew-tap
       - name: duongductrong/snapzy
         url: https://github.com/duongductrong/Snapzy
 
@@ -19,6 +21,7 @@ packages:
       - blender
       - burp-suite
       - chromium
+      - coprimal/tap/simplemapper
       - dbeaver-community
       - discord
       - duongductrong/snapzy/snapzy

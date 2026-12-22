@@ -1,3 +1,6 @@
+LICENSE
+README.md
+etc
 flake.nix
 flake.lock
 home.nix

@@ -17,20 +17,20 @@ defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 # ---------------------------------------------------------------------------------------------------------------------
 # Set the icon size of Dock items in pixels
 defaults write com.apple.dock "tilesize" -int 64
-# Minimize windows into their application’s icon
+# Minimize windows into their application's icon
 defaults write com.apple.dock minimize-to-application -bool false
 # Enable launch animation
 defaults write com.apple.dock launchanim -bool true
 # Show indicator lights for open applications in the Dock
 defaults write com.apple.dock show-process-indicators -bool true
-# Don’t show recent applications in Dock
+# Don't show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 # Clear Dock of all default icons and set my own
 defaults write com.apple.dock persistent-others -array
 defaults write com.apple.dock persistent-apps -array\
  '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/System/Applications/Mail.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
  '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/Applications/Firefox Developer Edition.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
- '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/Applications/Kitty.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
+ '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/Applications/Ghostty.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
  '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/Applications/Zed.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
  '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/Applications/Spotify.app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'\
 

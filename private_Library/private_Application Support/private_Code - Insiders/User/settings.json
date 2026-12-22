@@ -42,5 +42,6 @@
     "[jsonc]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
-    "js/ts.updateImportsOnFileMove.enabled": "always"
+    "js/ts.updateImportsOnFileMove.enabled": "always",
+    "chat.disableAIFeatures": true
 }

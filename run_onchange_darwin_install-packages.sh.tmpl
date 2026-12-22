@@ -10,11 +10,15 @@ fi
 if [[ "$(uname -m)" == "arm64" && ! -f "/Library/Apple/usr/share/rosetta/rosetta" ]]; then
   printf "\nStarting Rosetta 2 installation...\n"
   /usr/sbin/softwareupdate --install-rosetta --agree-to-license
-  printf "\Rosetta 2 installation completed\n"
+  printf "\nRosetta 2 installation completed\n"
 fi
 
 printf "\nStarting Homebrew packages installation...\n"
-brew bundle --file=/dev/stdin <<EOF
+# Homebrew cannot pin a tap or a cask to an older commit, so there is no
+# equivalent of the 7-day Nix cooldown here. --no-upgrade at least keeps a
+# package list change from pulling the newest release of everything already
+# installed: upgrades only happen through an explicit `brew upgrade`.
+brew bundle install --no-upgrade --file=/dev/stdin <<EOF
 {{- range .packages.darwin.taps }}
 tap {{ .name | quote }}, {{ .url | quote }}
 {{- end }}

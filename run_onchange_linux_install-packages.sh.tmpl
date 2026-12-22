@@ -63,7 +63,9 @@ if command -v snap &>/dev/null; then
   printf "\nSnaps installation complete\n"
 fi
 
-# Install Zed
-curl -f https://zed.dev/install.sh | sh
+if ! command -v zed &>/dev/null && [ ! -x "$HOME/.local/bin/zed" ]; then
+  printf "\nInstalling Zed...\n"
+  curl -f https://zed.dev/install.sh | sh
+fi
 
 {{ end -}}

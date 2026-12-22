@@ -1,84 +1,57 @@
-# 🍀 My ChezMoi Dotfiles
+# Dotfiles
 
-Welcome to my personal dotfiles repository! 🛠️ Here, you’ll find configurations and scripts to set up my environment on macOS (with some love for Apple Silicon!). 🖥️ I use [chezmoi](https://www.chezmoi.io/) to manage all my dotfiles, keeping everything synchronized, organized, and easily deployable! 🌈
+Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/), for macOS (Apple Silicon) and Linux (Debian/Ubuntu, Fedora, Arch).
 
-## 🚀 Quick Start
-
-Get started with chezmoi to make these dotfiles yours! Here’s how:
+## Bootstrap
 
 ```bash
-# 1️⃣ Install chezmoi if you haven't already
-brew install chezmoi
-
-# 2️⃣ Clone this repo using chezmoi
-chezmoi init --apply git@github.com:yourusername/dotfiles.git
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply git@github.com:francois-pasquier/dotfiles.git
 ```
 
-## 🧩 Features
+The first `chezmoi apply` configures the system, installs Nix, then installs every package below. It asks for `sudo` a few times.
 
-    Homebrew 🍻: Installs essential CLI tools and applications.
-    Rosetta 2 🏃: Sets up Rosetta for Apple Silicon, enabling compatibility for Intel-based apps.
-    App Store & Quarantine-Free Apps 🚫: Automates installs from the Mac App Store (via mas) and removes quarantine from specific apps (like Chromium and LibreWolf).
-    zsh4humans 🧙: Ensures your shell environment is powered up with zsh4humans.
+## What installs what
 
-## 📝 Dotfiles Breakdown
+| Layer | Tool | Source of truth |
+| --- | --- | --- |
+| CLI tools | Nix with home-manager | `home.nix`, pinned in `flake.nix` |
+| macOS apps | Homebrew casks and the Mac App Store (`mas`) | `.chezmoidata/packages.yaml` |
+| Linux system packages | `apt`, `dnf` or `pacman` | `.chezmoidata/packages.yaml` |
+| Language runtimes (Node, Ruby, pnpm) | mise | `dot_config/mise/config.toml` |
+| Shell | zsh with [zsh4humans](https://github.com/romkatv/zsh4humans) and powerlevel10k | `dot_config/zsh/`, `private_dot_p10k.zsh` |
 
-Here's what you get with each setup:
-### 📦 Package Management
+Spotify is installed by hand from spotify.com: the Homebrew cask caused issues, so it stays out of `packages.yaml`.
 
-    Homebrew: Essential CLI tools like git, jq, tmux, and neovim, plus a variety of apps (kitty, LibreOffice, Raycast, and more).
-    App Store Packages: Key apps (like Xcode and Bitwarden) installed via mas.
+Configured apps: Ghostty, Zed, tmux, git (with delta), Rift (tiling window manager, macOS), Finicky, ripgrep, VS Code Insiders, and Konsole and kitty on Linux.
 
-### 💾 App Configurations
+## Scripts
 
-    Kitty 🐱: Customized terminal emulator setup for a sleek and functional workspace.
-    tmux 🔲: Configured for multitasking and session management.
+chezmoi runs the `run_*` scripts at the repository root:
 
-### 🐚 Shell Setup
+- `run_once_before_*`: system defaults (Dock, Finder, trackpad on macOS), Nix, and third-party package repositories on Linux.
+- `run_onchange_*`: package installation. These run again whenever `packages.yaml`, `home.nix` or `flake.nix` changes.
+- `run_once_after_*`: app settings, default shell, fonts, themes, and mise global tools.
 
-    zsh4humans: Automatically installs if z4h isn’t available, with one-line installation!
+## Updating
 
-### 💻 Installation Details
+- `nix-update` bumps the Nix pins, switches home-manager, and prints a package diff.
+- `nix-reinstall` switches home-manager without changing the pins.
+- `brew upgrade` upgrades Homebrew packages. `chezmoi apply` installs missing ones and leaves installed ones alone.
 
-Here’s what our main install script does:
+### Supply-chain cooldown
 
-    Homebrew Installation:
-        If Homebrew isn’t installed, it’s set up via a simple curl command.
+`nix-update` pins `nixpkgs` and `home-manager` to the newest commits that are at least 7 days old, so a compromised upstream release has a week to be caught before it lands here.
 
-    Rosetta 2 Installation (for Apple Silicon):
-        Installs Rosetta 2 if not already available.
+The cooldown does not cover:
 
-    Homebrew Packages:
-        Installs CLI tools and applications via brew and brew cask.
+- `nixpkgs-fresh`, which floats on purpose for packages that release too often for a week-old pin (currently `claude-code`).
+- Homebrew. Taps and casks cannot be pinned to an older commit, and three casks or formulae come from third-party taps (`rift`, `simplemapper`, `snapzy`).
+- Installers fetched with `curl` on first setup: Homebrew, Nix, zsh4humans, and Zed on Linux.
 
-    App Store Applications:
-        Downloads Mac App Store applications using mas.
+## Repository-only files
 
-    Removing Quarantine Attributes:
-        Removes the quarantine attribute from Chromium and LibreWolf for a smoother experience.
+`LICENSE`, `README.md`, `etc/`, `flake.nix`, `flake.lock`, `home.nix` and `user.nix` are listed in `.chezmoiignore` and never copied to the home directory. `etc/` holds Arch Linux system configuration kept for reference.
 
-    zsh4humans Installation:
-        Installs zsh4humans if z4h is missing, making your shell environment polished and powerful.
+## License
 
-### 🛠 Customization
-
-Feel free to customize any part of these configurations:
-
-    Update packages.yaml for your preferred apps and tools.
-    Adjust kitty.conf and .tmux.conf for your ideal terminal experience.
-
-### 🌐 Requirements
-
-    macOS (optimized for Apple Silicon but works on Intel too!).
-    Homebrew (installed automatically if missing).
-    mas for App Store applications (included with Homebrew setup).
-
-### 📥 Contributing
-
-Found an improvement? Make a PR! Or feel free to fork this repo and make it your own! 🍴
-
-### 📄 License
-
-This project is open-source and available under the MIT License.
-
-Enjoy these dotfiles! 😊
+[MIT](LICENSE)

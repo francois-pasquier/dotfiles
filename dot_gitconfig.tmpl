@@ -5,9 +5,11 @@
 [include]
   path = .gitalias
 
+{{ if eq .chezmoi.os "darwin" -}}
 [credential]
   helper = osxkeychain
 
+{{ end -}}
 [commit]
   gpgSign = false
 
@@ -36,3 +38,5 @@
 
 [rerere]
 	enabled = true
+[url "git@ssh.bitbucket.org:"]
+	insteadOf = git@bitbucket.org:

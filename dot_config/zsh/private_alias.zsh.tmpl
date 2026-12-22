@@ -1,17 +1,14 @@
+{{ if eq .chezmoi.os "darwin" -}}
 # Mac
-alias g++='/opt/homebrew/bin/g++-11'
-alias gcc='/opt/homebrew/bin/gcc-11'
 alias nproc="sysctl -n hw.ncpu"
-alias nvim='env CC=/opt/homebrew/bin/gcc-11 nvim'
 alias unquarantine="sudo xattr -rd com.apple.quarantine"
 
+{{ end -}}
 # Unix
 alias :q='exit'
 alias b='bun'
-alias cc='/usr/local/bin/g++-11'
 alias god-mode='claude --dangerously-skip-permissions --effort high'
 alias godex='codex --dangerously-bypass-approvals-and-sandbox -c model_reasoning_effort="high" --search'
-alias CC='/usr/local/bin/g++-11'
 alias cz="chezmoi"
 alias nix-diff='nvd diff $(home-manager generations | head -2 | tail -1 | sed "s/.*-> //") $(home-manager generations | head -1 | sed "s/.*-> //" | sed "s/ .*//")'
 alias nix-reinstall='home-manager switch --flake "path:$HOME/.local/share/chezmoi#$USER@$(nix eval --impure --raw --expr "builtins.currentSystem")"'
@@ -59,7 +56,6 @@ alias logcat='adb logcat -c && adb logcat -v color'
 alias ls='eza'
 alias m='make'
 alias nv='neovide'
-alias nvim="TERM='xterm-kitty' nvim"
 alias p="pnpm"
 alias pip='pip3'
 alias please='sudo'
@@ -87,9 +83,6 @@ alias uvl='uv pip list'                # List installed packages
 # Sync requirements
 alias uvf='uv pip freeze > requirements.txt'   # Freeze current deps
 alias uvs='uv pip sync requirements.txt'       # Sync env to match file
-
-# For quick one-off runs in a venv
-alias uvx='uv run'                    # e.g. uvx black ., uvx pytest
 
 alias v='nvim'
 alias vi='nvim'

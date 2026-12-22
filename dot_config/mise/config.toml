@@ -1,6 +1,7 @@
 [tools]
 node = "26"
 pnpm = "latest"
+python = "3.13.15"
 ruby = "latest"
 
 [settings]
