@@ -60,7 +60,6 @@ packages:
       - rocket
       - sequel-ace
       - slack
-      - sublime-merge@dev
       - sweet-home3d
       - the-unarchiver
       - tomatobar
@@ -104,7 +103,6 @@ packages:
       # - tealdeer
       # - tmux
       # - tree-sitter
-      # - sublime-merge
       # - zsh
 
     dnf:
