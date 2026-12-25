@@ -18,15 +18,19 @@ printf "\nStarting Homebrew packages installation...\n"
 # equivalent of the 7-day Nix cooldown here. --no-upgrade at least keeps a
 # package list change from pulling the newest release of everything already
 # installed: upgrades only happen through an explicit `brew upgrade`.
+#
+# Since Homebrew 6, a formula or cask from a non-official tap is refused until
+# it is trusted. Those are the entries written as user/tap/name, and each one
+# is trusted individually so the rest of its tap stays untrusted.
 brew bundle install --no-upgrade --file=/dev/stdin <<EOF
 {{- range .packages.darwin.taps }}
 tap {{ .name | quote }}, {{ .url | quote }}
 {{- end }}
 {{- range .packages.darwin.brews }}
-brew {{ . | quote }}
+brew {{ . | quote }}{{ if eq (len (splitList "/" .)) 3 }}, trusted: true{{ end }}
 {{- end }}
 {{- range .packages.darwin.casks }}
-cask {{ . | quote }}
+cask {{ . | quote }}{{ if eq (len (splitList "/" .)) 3 }}, trusted: true{{ end }}
 {{- end }}
 EOF
 printf "\nHomebrew packages installation completed.\n"

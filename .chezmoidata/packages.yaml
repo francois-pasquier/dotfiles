@@ -7,10 +7,13 @@ packages:
         url: https://github.com/Coprimal/homebrew-tap
       - name: duongductrong/snapzy
         url: https://github.com/duongductrong/Snapzy
+      - name: mobile-dev-inc/tap
+        url: https://github.com/mobile-dev-inc/homebrew-tap
 
     brews:
       - acsandmann/tap/rift
       - mise
+      - mobile-dev-inc/tap/maestro
       - watchman
 
     casks:

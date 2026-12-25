@@ -31,6 +31,7 @@ app_rules = [
     { app_id = "com.google.Chrome", workspace = "4" },
     { app_id = "com.spotify.client", workspace = "9" },
     { app_id = "com.microsoft.teams2", workspace = "0" },
+    { app_id = "com.apple.finder", size = { h = "<200" }, floating = true },
 ]
 
 [keys]
